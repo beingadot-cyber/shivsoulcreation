@@ -208,6 +208,9 @@ declare global {
 }
 
 export function ensureDb(): Promise<void> {
+  // Tables already exist. Set RUN_DB_SETUP=true only for a new database or a schema change.
+  if (process.env.RUN_DB_SETUP !== "true") return Promise.resolve();
+
   if (!globalThis.__sscDbReady) {
     globalThis.__sscDbReady = setup().catch((err) => {
       globalThis.__sscDbReady = undefined;
