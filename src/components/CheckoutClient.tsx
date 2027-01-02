@@ -397,7 +397,8 @@ export default function CheckoutClient({ whatsapp = "" }: { whatsapp?: string })
               {sortedCoupons(subtotal).map((c) => {
                 const ok = subtotal >= c.minOrder;
                 const isBest = best?.code === c.code;
-                const label = `${isBest ? "✨ " : ""}${c.code} — ₹${c.discount} OFF on ₹${c.minOrder}+${
+                const offer = c.freeDelivery ? "FREE delivery, no minimum" : `₹${c.discount} OFF on ₹${c.minOrder}+`;
+                const label = `${isBest ? "✨ " : ""}${c.code} — ${offer}${
                   isBest ? " (Best offer)" : ""
                 }${ok ? "" : ` (add ₹${c.minOrder - subtotal} more)`}`;
                 return (
